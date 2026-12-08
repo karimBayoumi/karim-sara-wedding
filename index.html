@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karim &amp; Sara Wedding</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://karim-sara-wedding.netlify.app/">
+<meta property="og:title" content="Karim &amp; Sara Wedding">
+<meta property="og:image" content="https://karim-sara-wedding.netlify.app/thumb.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Karim &amp; Sara Wedding">
+<meta name="twitter:description" content="In the name of Allah, the Most Gracious, the Most Merciful, we joyfully invite you to witness the Katb Ketab of Karim &amp; Sara. Your presence and prayers mean the world to us.">
+<meta name="twitter:image" content="https://karim-sara-wedding.netlify.app/thumb.jpg">
+<link rel="icon" href="seal.png">
+<meta name="description" content="In the name of Allah, the Most Gracious, the Most Merciful, we joyfully invite you to witness the Katb Ketab of Karim &amp; Sara. Your presence and prayers mean the world to us.">
+<meta property="og:description" content="In the name of Allah, the Most Gracious, the Most Merciful, we joyfully invite you to witness the Katb Ketab of Karim &amp; Sara. Your presence and prayers mean the world to us.">
+<link rel="preload" href="fonts/viaoda.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/lora-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* VOICE: classic, soft, luxurious — ivory flowers, gold, cream paper
+   IDEA: a cream card on a gilded damask ground; open it and the wedding page unfolds
+   PICTURE: Redouté ivory roses (public domain), an 18th-century rococo frame gilded for the names
+   COLOUR and TYPE: cream #fbf8f1, gold #b97d3e, olive #8d8f58; Viaoda Libre names, Alex Brush ampersands, Lora cover text, Cormorant/EB Garamond/Libre Baskerville inside, Amiri for Arabic
+   LAYOUT: one centred column; flowers tucked into corners, never over text */
+@font-face{font-family:Viaoda;src:url(fonts/viaoda.woff2) format('woff2');font-display:swap}
+@font-face{font-family:AlexBrush;src:url(fonts/alexbrush.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Lora;src:url(fonts/lora-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Lora;src:url(fonts/lora-600.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-500.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-500i.woff2) format('woff2');font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:EBG;src:url(fonts/ebgaramond.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Bask;src:url(fonts/baskerville.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Ruqaa;src:url(fonts/arefruqaa-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Amiri;src:url(fonts/amiri-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Amiri;src:url(fonts/amiri-700.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{color-scheme:light;--cream:#fbf8f1;--gold:#b97d3e;--golddk:#8a5a2a;--olive:#8d8f58;--line:#b97d3e40}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--cream);color:var(--olive);font:400 16px/1.6 Bask,Georgia,serif;overflow-x:clip;-webkit-font-smoothing:antialiased;text-align:center}
+img{max-width:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#cover{position:fixed;inset:0;z-index:30;overflow-x:hidden;overflow-y:auto;display:flex;align-items:safe center;justify-content:center;padding:clamp(20px,6vw,56px) 16px 70px;background:linear-gradient(135deg,#9a6531 0%,#b97d3e 45%,#d6a873 100%);transition:opacity .8s ease .4s,visibility 0s 1.2s}
+#cover.gone{opacity:0;visibility:hidden;pointer-events:none}
+#cover .dm{position:absolute;inset:-10%;background:url(damask.jpg) center/cover no-repeat;opacity:.12;mix-blend-mode:soft-light;filter:blur(.8px)}
+.spk{position:absolute;color:#fff7e8;opacity:0;font-size:18px;animation:float 9s linear infinite;pointer-events:none}
+@keyframes float{0%{opacity:0;transform:translateY(20px) rotate(0)}15%{opacity:.8}85%{opacity:.6}100%{opacity:0;transform:translateY(-140px) rotate(120deg)}}
+.ccard{position:relative;overflow:hidden;width:min(100%,900px);min-height:min(100%,560px);margin:auto 0;padding-inline:max(26px,8%)!important;background:#faf6ee;border-radius:10px;box-shadow:0 30px 60px #4a2c1059,0 2px 6px #4a2c1026;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px 26px 36px;transition:transform .9s cubic-bezier(.6,0,.3,1),opacity .8s}
+#cover.gone .ccard{transform:scale(1.04);opacity:0}
+#cover:not(.lettered) .ccard{display:none}
+#cover.lettered .ccard{animation:cardin .9s cubic-bezier(.3,.7,.2,1) both}
+@keyframes cardin{from{opacity:0;transform:translateY(40px) scale(.92)}to{opacity:1;transform:none}}
+.env{position:relative;width:min(92vw,400px,72vh*.82);aspect-ratio:.82;margin:auto;perspective:1400px;transition:opacity .7s ease 1.6s,transform .7s ease 1.6s}
+@media (min-aspect-ratio:1/1){.env{width:min(86vw,660px,(100vh - 140px)*1.3);aspect-ratio:1.3}}
+.greet{position:absolute;left:8%;right:8%;top:46%;bottom:5%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:1}
+.gn{font:400 clamp(30px,min(8.6vw,6vh),46px)/1.1 Viaoda,serif;color:var(--gold);margin:0;white-space:nowrap}
+.gn i{font:400 .62em AlexBrush,cursive;font-style:normal}
+.gdiv{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:13px;line-height:1;margin:8px 0 6px}
+.gdiv::before,.gdiv::after{content:"";width:40px;height:1px;background:var(--gold);opacity:.7}
+.gdate{font:400 clamp(14px,min(3.8vw,2.4vh),18px) Lora,serif;color:var(--olive);margin:0}
+.gmsg{font:400 clamp(12px,min(3.3vw,2vh),15.5px)/1.55 Lora,serif;color:var(--olive);margin:8px 0 0;max-width:470px;text-wrap:balance}
+#cover.lettered .env{display:none}
+#cover.opening .env{opacity:0;transform:translateY(30px) scale(.96)}
+.env .back{position:absolute;inset:0;border-radius:6px;background:#e9dcc3;box-shadow:0 26px 50px #4a2c1059}
+.env .slot{position:absolute;inset:0;z-index:1;clip-path:inset(-300% -10% 0 -10%)}
+.env .letter{position:absolute;left:8%;right:8%;top:6%;height:60%;background:#faf6ee;border-radius:4px;box-shadow:0 4px 14px #0002;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:9%;transition:transform 1s cubic-bezier(.3,.7,.2,1) .55s}
+.env .letter b{font:400 clamp(26px,7vw,36px)/1.1 Viaoda,serif;color:var(--gold)}
+.env .letter i{font:400 18px AlexBrush,cursive;color:var(--gold)}
+#cover.opening .env .letter{transform:translateY(-58%)}
+.env .front{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;border-radius:6px;clip-path:polygon(0 0,50% 40%,100% 0,100% 100%,0 100%)}
+.env .front::before{content:"";position:absolute;inset:0;border-radius:6px;background:linear-gradient(160deg,#f6eedd,#eadcc0);clip-path:polygon(0 0,50% 40%,100% 0,100% 100%,0 100%)}
+.env .front .fl{position:absolute;mix-blend-mode:multiply;height:auto;width:34%;opacity:.9}
+.env .front .fl.a{left:-6%;bottom:-10%;width:30%;transform:rotate(200deg)}
+.env .front .fl.b{right:-6%;bottom:-10%;width:30%;transform:rotate(160deg) scaleX(-1)}
+.env .fshadow{position:absolute;inset:0;z-index:2;pointer-events:none;filter:drop-shadow(0 -2px 3px #4a2c1026)}
+.env .fshadow::before{content:"";position:absolute;inset:0;background:#eadcc0;clip-path:polygon(0 0,50% 40%,100% 0,100% 100%,0 100%);border-radius:6px}
+.env .flap{position:absolute;inset:0 0 auto;height:42%;z-index:3;transform-origin:top;transition:transform .7s ease,z-index 0s .35s;filter:drop-shadow(0 4px 4px #4a2c1033)}
+.env .flap::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#f8f1e3,#ecdfc6);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:6px 6px 0 0}
+#cover.opening .env .flap{transform:rotateX(180deg);z-index:0}
+#cover.opening .env .flap::before{background:linear-gradient(180deg,#c99a5e,#b97d3e)}
+.env .seal{position:absolute;left:50%;top:42%;translate:-50% -50%;z-index:4;margin:0;border:0;padding:0;cursor:pointer;width:clamp(84px,25%,118px);height:auto;aspect-ratio:1;background:none;box-shadow:none;border-radius:50%;filter:drop-shadow(0 6px 8px #3a080f55) drop-shadow(0 1px 1px #3a080f66);animation:breathe 2.4s ease-in-out infinite;transition:opacity .35s,transform .35s}
+.env .seal img{width:100%;height:100%;display:block}
+@keyframes breathe{50%{transform:scale(1.05)}}
+#cover.opening .env .seal{opacity:0;transform:scale(.6);pointer-events:none;animation:none}
+.env .seal:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.tapme{position:absolute;left:0;right:0;top:calc(100% + 18px);margin:0;color:#fff8ec;font:400 16px Lora,serif;letter-spacing:.04em;text-shadow:0 1px 6px #0003;animation:pulseT 2s ease-in-out infinite;transition:opacity .3s}
+#cover.opening .tapme{opacity:0;animation:none}
+@keyframes pulseT{50%{opacity:.55}}
+.ccard .fl{position:absolute;mix-blend-mode:multiply;pointer-events:none;height:auto}
+.ccard .fl.a{width:clamp(130px,26%,240px);left:-24px;top:-18px;transform:rotate(-12deg)}
+.ccard .fl.b{width:clamp(130px,26%,240px);right:-24px;bottom:-18px;transform:rotate(168deg)}
+.seal{position:relative;width:clamp(64px,10vh,88px);height:clamp(64px,10vh,88px);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 28%,#c88a4a,#a5672c 60%,#8d5420);box-shadow:0 0 0 14px #b97d3e10,0 10px 24px #8a5a2a40;margin-bottom:18px;animation:seal 2.6s ease-in-out infinite}
+.seal svg{width:38px;height:38px;fill:#fff}
+@keyframes seal{50%{box-shadow:0 0 0 22px #b97d3e14,0 10px 24px #8a5a2a40}}
+.cn{position:relative;font:400 clamp(40px,min(11vw,8vh),58px)/1.08 Viaoda,serif;color:var(--gold);margin:0}
+.camp{display:block;font:400 24px/1 AlexBrush,cursive;color:var(--gold);margin:4px 0 8px}
+.cdiv{position:relative;display:flex;align-items:center;gap:14px;color:var(--gold);margin:22px 0 14px;font-size:18px;line-height:1}
+.cdiv::before,.cdiv::after{content:"";width:56px;height:1px;background:var(--gold);opacity:.7}
+.cdate{position:relative;font:400 clamp(19px,4.6vw,24px) Lora,serif;color:var(--olive);margin:0}
+.cmsg{position:relative;font:400 clamp(15px,min(4.2vw,2.6vh),21px)/1.6 Lora,serif;color:var(--olive);margin:20px auto 28px;max-width:600px;text-wrap:balance}
+.open{position:relative;overflow:hidden;min-height:56px;padding:0 46px;border:0;border-radius:999px;background:linear-gradient(180deg,#c07f3c,#a9692b);color:#fff;font:600 21px Lora,serif;cursor:pointer;box-shadow:0 10px 22px #8a5a2a59}
+.open::after{content:"";position:absolute;top:0;left:-40px;width:30px;height:100%;background:linear-gradient(90deg,#0000,#fff5,#0000);transform:skewX(-20deg);animation:shine 3s ease-in-out infinite}
+@keyframes shine{0%,45%{left:-40px}100%{left:130%}}
+.open:focus-visible{outline:2px solid #fff;outline-offset:4px}
+</style>
+<div id="cover">
+  <div class="dm" aria-hidden="true"></div>
+  <span class="spk" style="left:78%;top:42%;animation-delay:0s">✻</span>
+  <span class="spk" style="left:12%;top:70%;animation-delay:2.5s;font-size:12px">✻</span>
+  <span class="spk" style="left:88%;top:78%;animation-delay:4s;font-size:13px">✻</span>
+  <span class="spk" style="left:20%;top:30%;animation-delay:6s;font-size:15px">✻</span>
+  <div class="env" id="env">
+    <div class="back"></div>
+    <div class="slot"><div class="letter"><b>Karim</b><i>&amp;</i><b>Sara</b></div></div>
+    <div class="fshadow" aria-hidden="true"></div>
+    <div class="front">
+      <img class="fl a" src="c1.jpg" alt=""><img class="fl b" src="c2.jpg" alt="">
+      <div class="greet">
+        <h1 class="gn">Karim <i>&amp;</i> Sara</h1>
+        <div class="gdiv" aria-hidden="true">❦</div>
+        <p class="gdate">January 6, 2027</p>
+        <p class="gmsg">"In the name of Allah, the Most Gracious, the Most Merciful, we joyfully invite you to witness the Katb Ketab of Karim &amp; Sara. Your presence and prayers mean the world to us."</p>
+      </div>
+    </div>
+    <div class="flap"></div>
+    <button class="seal" id="sealBtn" aria-label="Open the invitation"><img src="seal.png" alt=""></button>
+    <p class="tapme">Tap the seal to open</p>
+  </div>
+  </div>
+
+<style>
+.page{position:relative;overflow:hidden;max-width:560px;margin:0 auto;padding:0 20px 40px}
+.page .dm{position:absolute;inset:0;background:url(damask.jpg) center top/100% auto repeat-y;opacity:.04;mix-blend-mode:multiply;pointer-events:none;filter:sepia(1) saturate(1.5)}
+.fl2{position:absolute;mix-blend-mode:multiply;pointer-events:none;height:auto}
+.rel{position:relative}
+.welcome{font:500 15px Cormorant,serif;letter-spacing:2.7px;text-transform:uppercase;color:var(--gold);margin:0;padding-top:64px}
+.frame{position:relative;width:min(92%,380px);aspect-ratio:560/711;margin:20px auto 0}
+.frame img{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply}
+.frame .in{position:absolute;left:16%;right:16%;top:27%;bottom:25%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.frame .nm{font:400 clamp(24px,7vw,30px)/1.2 Viaoda,serif;letter-spacing:.04em;text-transform:uppercase;color:var(--gold)}
+.frame .kk2{font:700 clamp(30px,9vw,40px)/1.3 Ruqaa,Amiri,serif;color:var(--gold)}
+.frame .fdiv{display:flex;align-items:center;gap:8px;color:var(--gold);font-size:12px;line-height:1;margin:2px 0 8px}
+.frame .fdiv::before,.frame .fdiv::after{content:"";width:28px;height:1px;background:var(--gold);opacity:.6}
+.frame .amp{font:400 22px/1 AlexBrush,cursive;color:var(--gold);margin:0}
+.kk{font:700 22px Amiri,serif;color:var(--gold);margin:30px 0 0}
+.couple h3{font:400 43px/1.5 EBG,Georgia,serif;color:var(--olive);margin:14px 0 0}
+.couple .role{font:400 12px Bask,serif;letter-spacing:.26em;text-transform:uppercase;margin:0}
+.couple .amp{font:400 28px/1 AlexBrush,cursive;color:var(--gold);margin:24px 0 0}
+.title{display:block;font:400 20px EBG,Georgia,serif;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold);margin:80px 0 0}
+.orn{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gold);font-size:16px;line-height:1;margin:10px 0 0}
+.orn::before,.orn::after{content:"";width:44px;height:1px;background:var(--gold);opacity:.6}
+</style>
+<main class="page" id="page">
+  <img class="fl2" src="w2.jpg" alt="" style="width:220px;right:-120px;top:-90px;opacity:.5;transform:rotate(200deg)">
+  <img class="fl2" src="c3.jpg" alt="" style="width:140px;left:-62px;top:560px;transform:rotate(80deg)">
+
+  <p class="welcome rv rel">Welcome To Our Wedding</p>
+  <div class="frame rv">
+    <img src="frame.jpg" alt="">
+    <div class="in"><span class="kk2" lang="ar" dir="rtl">كتب كتاب</span><span class="fdiv" aria-hidden="true">❦</span><span class="nm">Karim</span><span class="amp">&amp;</span><span class="nm">Sara</span></div>
+  </div>
+
+<style>
+.cf{position:relative;height:420px;margin:24px -20px 0;overflow:hidden;touch-action:pan-y}
+.cf figure{position:absolute;left:50%;top:50%;width:min(62%,250px);margin:0;transition:transform .8s cubic-bezier(.4,0,.2,1),opacity .8s;cursor:pointer}
+.cf img{display:block;width:100%;height:auto;max-height:380px;object-fit:contain;border:5px solid #fff;box-shadow:0 10px 24px #4a2c1033;background:#fff}
+.cf figure[data-p="0"]{transform:translate(-50%,-50%);z-index:5}
+.cf figure[data-p="1"]{transform:translate(8%,-50%) scale(.74) rotate(4deg);z-index:4;opacity:.8}
+.cf figure[data-p="-1"]{transform:translate(-108%,-50%) scale(.74) rotate(-4deg);z-index:4;opacity:.8}
+.cf figure[data-p="2"]{transform:translate(40%,-50%) scale(.55) rotate(8deg);z-index:3;opacity:0}
+.cf figure[data-p="-2"]{transform:translate(-140%,-50%) scale(.55) rotate(-8deg);z-index:3;opacity:0}
+.dots{position:relative;display:flex;justify-content:center;gap:4px;margin-top:4px}
+.dots button{width:24px;height:24px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.dots button::before{content:"";width:8px;height:8px;border-radius:50%;border:1px solid var(--gold)}
+.dots button.on::before{background:var(--gold)}
+#lb{position:fixed;inset:0;z-index:40;background:#000000d9;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px}
+#lb.on{display:flex}
+#lb .big{max-width:100%;max-height:62vh;border-radius:12px;object-fit:contain}
+#lb .cnt{position:absolute;top:16px;left:16px;background:#0006;color:#fff;font:14px system-ui,sans-serif;padding:4px 10px;border-radius:999px}
+#lb .x,#lb .nv{position:absolute;width:44px;height:44px;border-radius:50%;border:0;background:#ffffff1f;color:#fff;font:24px/1 system-ui,sans-serif;cursor:pointer}
+#lb .x{top:12px;right:12px;font-size:20px}
+#lb .nv.p{left:10px;top:50%}#lb .nv.n{right:10px;top:50%}
+#lb .thumbs{display:flex;gap:6px;padding:6px;background:#0000004d;border-radius:8px;overflow-x:auto;max-width:100%}
+#lb .thumbs img{width:48px;height:48px;object-fit:cover;opacity:.5;cursor:pointer;border-radius:4px}
+#lb .thumbs img.on{opacity:1;outline:2px solid #fff}
+</style>
+  <span class="title rv rel" style="margin-top:56px">Photo Gallery</span>
+  <div class="orn rv rel" aria-hidden="true">❦</div>
+  <div class="cf rv" id="cf" aria-label="Photo gallery">
+    <figure><img src="g1.jpg" alt="Karim and Sara, photo 1 of 6"></figure>
+    <figure><img src="g2.jpg" alt="Karim and Sara, photo 2 of 6"></figure>
+    <figure><img src="g3.jpg" alt="Karim and Sara, photo 3 of 6"></figure>
+    <figure><img src="g4.jpg" alt="Karim and Sara, photo 4 of 6"></figure>
+    <figure><img src="g5.jpg" alt="Karim and Sara, photo 5 of 6"></figure>
+    <figure><img src="g6.jpg" alt="Karim and Sara, photo 6 of 6"></figure>
+  </div>
+  <div class="dots" id="dots"></div>
+
+<style>
+.recep{position:relative;margin-top:30px}
+.recep .lead{font:400 16px/1.5 Bask,serif;letter-spacing:1.28px;text-transform:uppercase;color:var(--gold);margin:6px auto 0;max-width:270px}
+.recep .tm{font:400 20px Bask,serif;margin:16px 0 0}
+.dayrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;max-width:280px;margin:8px auto 0}
+.dayrow span{font:400 12px Bask,serif;letter-spacing:.14em;border-block:1px solid var(--line);padding:7px 0}
+.dayrow b{font:400 30px/1.2 Bask,serif;padding:0 16px}
+.recep .yr{font:400 18px Bask,serif;margin:4px 0 0}
+.cdl{display:block;font:400 16px Bask,serif;letter-spacing:1.28px;text-transform:uppercase;color:var(--gold);margin:34px 0 0}
+.cdt{font:400 14px Bask,serif;margin:4px 0 0;font-variant-numeric:tabular-nums}
+.bigcd{position:relative;width:min(100%,360px);margin:34px auto 0;padding:26px 14px 24px;background:#fffdf8;border:1px solid #b97d3e66;outline:1px solid #b97d3e33;outline-offset:5px;border-radius:2px}
+.bigcd .cdl{margin:0 0 14px}
+.today{font:400 34px/1.2 AlexBrush,cursive;color:var(--gold);margin:0 0 10px}
+.cdg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.cdg div+div{border-inline-start:1px solid #b97d3e40}
+.cdg b{display:block;font:400 clamp(36px,11vw,50px)/1.1 Viaoda,serif;color:var(--gold);font-variant-numeric:tabular-nums}
+.cdg small{display:block;font:400 10px Bask,serif;letter-spacing:.16em;text-transform:uppercase;color:var(--olive);margin-top:6px}
+.calf{position:relative;width:min(100%,330px);margin:30px auto 0;padding:18px 18px 20px;background:#fffdf8;border:1px solid #b97d3e66;outline:1px solid #b97d3e33;outline-offset:5px;border-radius:2px}
+.calf .mh{font:400 13px Bask,serif;letter-spacing:.06em;padding-bottom:8px;border-bottom:1px solid var(--line);margin:0 0 6px}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));font:400 12px Bask,serif}
+.cg .h{font-size:10px;opacity:.6;padding:4px 0}
+.cg span{height:30px;display:grid;place-items:center;position:relative;z-index:0}
+.cg .d{color:#fff}
+.cg .d::before{content:"";position:absolute;width:28px;height:28px;border-radius:50%;background:var(--gold);z-index:-1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 24px;border:1px solid var(--gold);border-radius:999px;color:var(--olive);text-decoration:none;font:400 14px Bask,serif;letter-spacing:.05em;margin-top:20px;position:relative;background:#fffdf8}
+.btn svg{width:16px;height:16px;flex:none}
+.btn.fill{background:var(--gold);color:#fff}
+.btn:focus-visible{outline:2px solid var(--golddk);outline-offset:3px}
+.venue{font:700 22px Amiri,serif;color:var(--gold);margin:14px 0 0}
+.addr{font:400 16px Amiri,serif;margin:0}
+.end{position:relative;padding:90px 0 120px}
+.end .msg{font:italic 500 20px/1.6 Cormorant,serif;margin:12px auto 0;max-width:300px;text-wrap:balance}
+.end .sig{font:400 38px AlexBrush,cursive;color:var(--gold);margin:10px 0 0}
+</style>
+  <img class="fl2" src="c2.jpg" alt="" style="width:140px;right:-60px;top:1380px;transform:rotate(-80deg)">
+  <section class="recep rv" aria-labelledby="rh">
+    <span class="title" id="rh" style="margin:70px 0 0">Reception Info</span>
+    <div class="orn" aria-hidden="true">❦</div>
+    <p class="lead">The reception will take place at:</p>
+    <p class="tm">7:00 PM</p>
+    <div class="dayrow"><span>WEDNESDAY</span><b>06</b><span>JANUARY</span></div>
+    <p class="yr">2027</p>
+  </section>
+  <div class="bigcd rv">
+    <p class="today" id="cdt" hidden></p>
+    <span class="cdl">Countdown</span>
+    <div class="cdg" id="cdg">
+      <div><b id="cd_d">–</b><small>Days</small></div>
+      <div><b id="cd_h">–</b><small>Hours</small></div>
+      <div><b id="cd_m">–</b><small>Minutes</small></div>
+      <div><b id="cd_s">–</b><small>Seconds</small></div>
+    </div>
+      </div>
+  <a class="btn rv" id="calBtn" href="https://calendar.google.com/calendar/render?action=TEMPLATE" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Add to Calendar</a>
+
+  <div class="orn rv rel" style="margin-top:56px" aria-hidden="true">❦</div>
+  <p class="venue rv rel" lang="ar" dir="rtl">مسجد العلي العظيم</p>
+  <p class="addr rv rel" lang="ar" dir="rtl">الماظة، مصر الجديدة</p>
+  <a class="btn fill rv" href="https://share.google/JS9Yd5fFNdK4gLlC6" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Get directions</a>
+
+<style>
+.gbk{position:relative;max-width:340px;margin:30px auto 0;padding:22px 22px 20px;border:1px solid #b97d3e40;border-radius:16px;background:#fffdf8e6;text-align:start}
+.gbk label{display:block;font:400 12px Bask,serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+.gbk input,.gbk textarea{width:100%;font:400 16px Bask,serif;color:var(--ink,#4a4a3a);background:#fff;border:1px solid #b97d3e66;border-radius:8px;padding:11px 12px;margin:0 0 14px;outline:none}
+.gbk textarea{min-height:110px;resize:vertical}
+.gbk input:focus,.gbk textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #b97d3e22}
+.gbk .send{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:999px;background:var(--gold);color:#fff;text-decoration:none;font:400 14px Bask,serif;letter-spacing:.12em}
+.gbk .send:focus-visible{outline:2px solid var(--golddk);outline-offset:3px}
+.gbk .note{font:italic 500 16px Cormorant,serif;color:var(--olive);text-align:center;margin:12px 0 0}
+.gbk .err{color:#a0452f}
+.gbk.done form{display:none}
+.gbk .thanks{display:none;text-align:center;padding:16px 0}
+.gbk.done .thanks{display:block}
+.gbk .thanks b{display:block;font:400 34px AlexBrush,cursive;color:var(--gold);font-weight:400}
+.gbk .thanks p{font:italic 500 18px/1.5 Cormorant,serif;margin:6px 0 0}
+.gbk .again{background:none;border:0;color:var(--gold);font:400 13px Bask,serif;letter-spacing:.06em;text-decoration:underline;cursor:pointer;margin-top:10px;min-height:40px}
+</style>
+  <section class="rv rel" aria-labelledby="gbh" style="margin-top:60px">
+    <span class="title" id="gbh" style="margin:0">Guestbook</span>
+    <div class="orn" aria-hidden="true">❦</div>
+    <div class="gbk" id="gbk">
+      <form id="gbf" onsubmit="return false">
+        <label for="gname">Your name</label>
+        <input id="gname" type="text" autocomplete="name" maxlength="80">
+        <label for="gmsg">Your wishes</label>
+        <textarea id="gmsg" maxlength="1000"></textarea>
+        <a class="send" id="gsend" href="#" target="_blank" rel="noopener">SEND WISHES</a>
+        <p class="note" id="gnote">Your wishes go straight to Karim &amp; Sara 🤍</p>
+      </form>
+      <div class="thanks" role="status"><b>Thank you</b><p>Your wishes have been sent to Karim &amp; Sara.</p><button class="again" id="gagain" type="button">Write another wish</button></div>
+    </div>
+  </section>
+
+  <img class="fl2" src="c1.jpg" alt="" style="width:130px;left:-60px;bottom:300px;transform:rotate(70deg)">
+  <img class="fl2" src="w2.jpg" alt="" style="width:220px;right:-120px;bottom:-200px;opacity:.45;transform:rotate(-20deg)">
+  <div class="end rv">
+    <div class="orn" aria-hidden="true">❦</div>
+    <p class="msg">Your presence and prayers mean the world to us.</p>
+    <p class="sig">Karim &amp; Sara</p>
+  </div>
+</main>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Photo gallery">
+  <span class="cnt" id="lbc">1 / 6</span>
+  <button class="x" id="lbx" aria-label="Close">✕</button>
+  <button class="nv p" id="lbp" aria-label="Previous photo">‹</button>
+  <img class="big" id="lbi" src="g1.jpg" alt="Karim and Sara">
+  <button class="nv n" id="lbn" aria-label="Next photo">›</button>
+  <div class="thumbs" id="lbt"></div>
+</div>
+
+<style>
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+.music{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fffdf8;color:var(--gold);box-shadow:0 6px 18px #4a2c1026;display:none;place-items:center;cursor:pointer}
+.music.show{display:grid}
+.music svg{width:22px;height:22px}
+.music:not(.off) svg{animation:spin 6s linear infinite}
+.music.off svg{opacity:.45}
+.music.off::after{content:"";position:absolute;width:26px;height:1.5px;background:var(--gold);transform:rotate(-45deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+<audio id="song" src="song.mp3" preload="auto"></audio>
+<button class="music off" id="musicBtn" aria-label="Play music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3a9 9 0 0 1 9 9"/></svg></button>
+
+<script>
+{
+const el=id=>document.getElementById(id);
+
+const T=new Date('2027-01-06T19:00:00+02:00').getTime();
+const pad=n=>String(n).padStart(2,'0');
+const DAY=new Date('2027-01-06T00:00:00+02:00').getTime();
+const tick=()=>{const now=Date.now();let s=Math.floor((T-now)/1000);
+  if(now>=DAY){el('cdt').hidden=false;el('cdt').textContent='Today is the day!'}
+  if(s<=0){el('cdg').hidden=true;return}
+  const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;
+  el('cd_d').textContent=d;el('cd_h').textContent=pad(h);el('cd_m').textContent=pad(m);el('cd_s').textContent=pad(s)};
+tick();setInterval(tick,1000);
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(n=>io.observe(n));
+
+const srcs=['g1.jpg','g2.jpg','g3.jpg','g4.jpg','g5.jpg','g6.jpg'];let li=0;
+el('lbt').innerHTML=srcs.map((s,i)=>'<img src="'+s+'" alt="" data-i="'+i+'">').join('');
+const show=i=>{li=(i+srcs.length)%srcs.length;el('lbi').src=srcs[li];el('lbc').textContent=(li+1)+' / '+srcs.length;el('lbt').querySelectorAll('img').forEach((t,k)=>t.classList.toggle('on',k===li))};
+const cards=[...el('cf').querySelectorAll('figure')],N=cards.length;let ci=0,cfT=0;
+el('dots').innerHTML=cards.map((_,i)=>'<button aria-label="Photo '+(i+1)+'"></button>').join('');
+const dots=[...el('dots').children];
+const placeC=()=>{cards.forEach((c,i)=>{let p=((i-ci)%N+N)%N;if(p>N/2)p-=N;c.dataset.p=Math.max(-2,Math.min(2,p))});dots.forEach((d,i)=>d.classList.toggle('on',i===ci))};
+const goC=i=>{ci=(i+N)%N;placeC()};
+const runC=()=>{clearInterval(cfT);cfT=setInterval(()=>goC(ci+1),3000)};
+placeC();runC();
+const closeLb=()=>{el('lb').classList.remove('on');runC()};
+cards.forEach((c,i)=>c.addEventListener('click',()=>{if(i===ci){show(i);el('lb').classList.add('on');auto=false;clearInterval(cfT)}else{goC(i);runC()}}));
+dots.forEach((d,i)=>d.addEventListener('click',()=>{goC(i);runC()}));
+let sx=0;el('cf').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+el('cf').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>35){goC(ci+(dx<0?1:-1));runC()}});
+el('lbx').addEventListener('click',closeLb);
+el('lbp').addEventListener('click',()=>show(li-1));
+el('lbn').addEventListener('click',()=>show(li+1));
+el('lbt').addEventListener('click',e=>{const i=e.target.dataset&&e.target.dataset.i;if(i!==undefined)show(+i)});
+el('lb').addEventListener('click',e=>{if(e.target.id==='lb')closeLb()});
+addEventListener('keydown',e=>{if(!el('lb').classList.contains('on'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')show(li+1);if(e.key==='ArrowLeft')show(li-1)});
+let tx=0;el('lbi').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+el('lbi').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)show(li+(dx<0?1:-1))});
+
+const song=el('song'),mb=el('musicBtn');var opened=false;
+song.addEventListener('loadedmetadata',()=>{if(opened)mb.classList.add('show')});
+const setMb=()=>{mb.classList.toggle('off',song.paused);mb.setAttribute('aria-label',song.paused?'Play music':'Pause music')};
+mb.addEventListener('click',()=>{if(song.paused)song.play().catch(()=>{});else song.pause()});
+song.addEventListener('ended',()=>{song.currentTime=0;setMb()});song.addEventListener('play',setMb);song.addEventListener('pause',setMb);
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let auto=false,idleT=0,last=0,acc=0,started=false;
+const atEnd=()=>innerHeight+scrollY>=document.documentElement.scrollHeight-2;
+const step=t=>{if(!auto)return;if(last){acc+=36*(t-last)/1000;if(acc>=1){const px=Math.floor(acc);acc-=px;scrollBy(0,px)}}last=t;if(atEnd()){auto=false;return}requestAnimationFrame(step)};
+const startAuto=()=>{const ae=document.activeElement;if(reduce||atEnd()||el('lb').classList.contains('on')||(ae&&/INPUT|TEXTAREA/.test(ae.tagName)))return;auto=true;last=0;requestAnimationFrame(step)};
+const pauseAuto=()=>{if(!started)return;auto=false;clearTimeout(idleT);idleT=setTimeout(startAuto,3500)};
+['touchstart','wheel','pointerdown','keydown'].forEach(ev=>addEventListener(ev,pauseAuto,{passive:true}));
+
+document.body.style.overflow='hidden';
+el('sealBtn').addEventListener('click',()=>{
+  const c=el('cover');if(c.classList.contains('opening'))return;c.classList.add('opening');
+  song.volume=.8;song.play().catch(()=>{});
+  opened=true;
+  setTimeout(()=>{c.classList.add('gone');document.body.style.overflow='';scrollTo(0,0);if(song.readyState>0)mb.classList.add('show')},2100);
+  setTimeout(()=>{started=true;startAuto()},4200);
+});
+
+const title='Katb Ketab — Karim & Sara',place='مسجد العلي العظيم، الماظة، مصر الجديدة',map='https://share.google/JS9Yd5fFNdK4gLlC6';
+let cal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates=20270106T170000Z/20270106T190000Z&location='+encodeURIComponent(place)+'&details='+encodeURIComponent('Location: '+map);
+if(/iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1)){try{cal=new URL('event.ics',location.href).href}catch(e){}}
+el('calBtn').href=cal;
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSe3q1hs64TH2FYH2LWjyRKAwcSbCerG64ViCtodYdyCWr1I9Q/formResponse';
+const gn=el('gname'),gm=el('gmsg'),gs=el('gsend'),note=el('gnote');
+const upd=()=>{gs.href=FORM+'?entry.295938987='+encodeURIComponent(gn.value.trim())+'&entry.1456057862='+encodeURIComponent(gm.value.trim())+'&submit=Submit'};
+gn.addEventListener('input',upd);gm.addEventListener('input',upd);upd();
+gs.addEventListener('click',e=>{
+  if(!gn.value.trim()||!gm.value.trim()){e.preventDefault();note.textContent='Please write your name and your wishes first.';note.classList.add('err');return}
+  setTimeout(()=>{el('gbk').classList.add('done');gn.value='';gm.value='';upd();note.textContent='Your wishes go straight to Karim & Sara 🤍';note.classList.remove('err')},300);
+});
+el('gagain').addEventListener('click',()=>el('gbk').classList.remove('done'));
+['touchstart','pointerdown','keydown','focusin'].forEach(ev=>el('gbk').addEventListener(ev,()=>{auto=false;clearTimeout(idleT)},{passive:true}));
+
+}
+</script>
+</body>
+</html>
