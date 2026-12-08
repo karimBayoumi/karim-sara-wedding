@@ -238,6 +238,10 @@ img{max-width:none}
 .btn svg{width:16px;height:16px;flex:none}
 .btn.fill{background:var(--gold);color:#fff}
 .btn:focus-visible{outline:2px solid var(--golddk);outline-offset:3px}
+.mosque{position:relative;width:min(100%,360px);margin:22px auto 0;padding:6px;background:#fff;border:1px solid #b97d3e66;outline:1px solid #b97d3e33;outline-offset:5px;box-shadow:0 10px 24px #4a2c1026}
+.mosque img{display:block;width:100%;height:auto;aspect-ratio:563/750;object-fit:cover}
+.mapbox{position:relative;width:min(100%,360px);margin:20px auto 0;aspect-ratio:4/3;border:1px solid #b97d3e66;outline:1px solid #b97d3e33;outline-offset:5px;border-radius:2px;overflow:hidden;background:#f3ecdf}
+.mapbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .venue{font:700 22px Amiri,serif;color:var(--gold);margin:14px 0 0}
 .addr{font:400 16px Amiri,serif;margin:0}
 .end{position:relative;padding:90px 0 120px}
@@ -266,8 +270,10 @@ img{max-width:none}
   <a class="btn rv" id="calBtn" href="https://calendar.google.com/calendar/render?action=TEMPLATE" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Add to Calendar</a>
 
   <div class="orn rv rel" style="margin-top:56px" aria-hidden="true">❦</div>
+  <figure class="mosque rv"><img src="mosque.jpg" alt="Al-Aly Al-Azeem Mosque, Almaza" loading="lazy"></figure>
   <p class="venue rv rel" lang="ar" dir="rtl">مسجد العلي العظيم</p>
   <p class="addr rv rel" lang="ar" dir="rtl">الماظة، مصر الجديدة</p>
+  <div class="mapbox rv"><iframe title="Map: Al-Aly Al-Azeem Mosque" src="https://www.google.com/maps?q=%D9%85%D8%B3%D8%AC%D8%AF%20%D8%A7%D9%84%D8%B9%D9%84%D9%8A%20%D8%A7%D9%84%D8%B9%D8%B8%D9%8A%D9%85%D8%8C%20%D8%A7%D9%84%D9%85%D8%A7%D8%B8%D8%A9%D8%8C%20%D9%85%D8%B5%D8%B1%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9%D8%8C%20%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9&amp;hl=en&amp;z=17&amp;t=h&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
   <a class="btn fill rv" href="https://share.google/JS9Yd5fFNdK4gLlC6" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Get directions</a>
 
 <style>
