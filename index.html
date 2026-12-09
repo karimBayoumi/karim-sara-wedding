@@ -306,6 +306,16 @@ img{max-width:none}
   <a class="btn fill rv" href="https://share.google/JS9Yd5fFNdK4gLlC6" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Get directions</a>
 
 <style>
+.wall{max-width:360px;margin:26px auto 0}
+.wempty{font:italic 500 17px Cormorant,serif;color:var(--olive);margin:0}
+.wish{position:relative;background:#fffdf8;border:1px solid #b97d3e33;border-radius:14px;padding:16px 18px 14px;margin:0 0 12px;text-align:start;box-shadow:0 4px 14px #4a2c100d}
+.wish::before{content:"❝";position:absolute;top:6px;right:14px;font:400 30px/1 Georgia,serif;color:#b97d3e40}
+.wish p{font:italic 500 18px/1.5 Cormorant,serif;color:#5f5a3c;margin:0;white-space:pre-line;overflow-wrap:anywhere}
+.wish b{display:block;font:400 26px/1.2 AlexBrush,cursive;color:var(--gold);margin-top:6px;font-weight:400}
+.wish p:lang(ar),.wish p[dir=rtl]{font:400 17px/1.7 Amiri,serif;font-style:normal}
+.wmore[hidden],.wempty[hidden]{display:none!important}
+.wish:has(p[dir=rtl])::before{right:auto;left:14px}
+.wmore{display:block;margin:6px auto 0;min-height:44px;padding:0 22px;border:1px solid var(--gold);border-radius:999px;background:none;color:var(--olive);font:400 13px Bask,serif;letter-spacing:.06em;cursor:pointer}
 .gbk{position:relative;max-width:340px;margin:30px auto 0;padding:22px 22px 20px;border:1px solid #b97d3e40;border-radius:16px;background:#fffdf8e6;text-align:start}
 .gbk label{display:block;font:400 12px Bask,serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
 .gbk input,.gbk textarea{width:100%;font:400 16px Bask,serif;color:var(--ink,#4a4a3a);background:#fff;border:1px solid #b97d3e66;border-radius:8px;padding:11px 12px;margin:0 0 14px;outline:none}
@@ -332,9 +342,14 @@ img{max-width:none}
         <label for="gmsg">Your wishes</label>
         <textarea id="gmsg" maxlength="1000"></textarea>
         <a class="send" id="gsend" href="#" target="_blank" rel="noopener">SEND WISHES</a>
-        <p class="note" id="gnote">Your wishes go straight to Karim &amp; Sara 🤍</p>
+        <p class="note" id="gnote">Your wishes will appear on our wall below 🤍</p>
       </form>
       <div class="thanks" role="status"><b>Thank you</b><p>Your wishes have been sent to Karim &amp; Sara.</p><button class="again" id="gagain" type="button">Write another wish</button></div>
+    </div>
+    <div class="wall" id="wall" aria-live="polite">
+      <p class="wempty" id="wempty">No wishes yet. Be the first! ♡</p>
+      <div id="wlist"></div>
+      <button class="wmore" id="wmore" type="button" hidden>Show more wishes</button>
     </div>
   </section>
 
@@ -446,8 +461,23 @@ const upd=()=>{gs.href=FORM+'?entry.295938987='+encodeURIComponent(gn.value.trim
 gn.addEventListener('input',upd);gm.addEventListener('input',upd);upd();
 gs.addEventListener('click',e=>{
   if(!gn.value.trim()||!gm.value.trim()){e.preventDefault();note.textContent='Please write your name and your wishes first.';note.classList.add('err');return}
-  setTimeout(()=>{el('gbk').classList.add('done');gn.value='';gm.value='';upd();note.textContent='Your wishes go straight to Karim & Sara 🤍';note.classList.remove('err')},300);
+  wishes.unshift({n:gn.value.trim(),m:gm.value.trim(),local:true});renderWall();
+  setTimeout(()=>{el('gbk').classList.add('done');gn.value='';gm.value='';upd();note.textContent='Your wishes will appear on our wall below 🤍';note.classList.remove('err')},300);
 });
+
+const CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vQXP4VZfLG6wb3_z674jcF-sv1bVvSuEu1-gcsa75nNIZGr2QgFAyqWr3BnshYjgYKC80MrSTmmS7m5/pub?gid=678057118&single=true&output=csv';
+const parseCSV=t=>{const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else{if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}}if(f!==''||row.length){row.push(f);rows.push(row)}return rows};
+let wishes=[],shown=6;
+const isAr=t=>/[\u0600-\u06FF]/.test(t);
+const renderWall=()=>{const L=el('wlist');L.textContent='';el('wempty').hidden=wishes.length>0;
+  wishes.slice(0,shown).forEach(w=>{const d=document.createElement('div');d.className='wish';const p=document.createElement('p');p.textContent=w.m;if(isAr(w.m))p.dir='rtl';const b=document.createElement('b');b.textContent='— '+w.n;if(isAr(w.n)){b.style.fontFamily='Amiri,serif';b.style.fontSize='19px';b.dir='rtl'}d.append(p,b);L.append(d)});
+  el('wmore').hidden=wishes.length<=shown};
+el('wmore').addEventListener('click',()=>{shown+=6;renderWall()});
+const loadWall=()=>fetch(CSV+'&t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{const rows=parseCSV(t).filter(r=>r.some(x=>x.trim()));if(!rows.length)return;const h=rows[0].map(x=>x.toLowerCase());let ni=h.findIndex(x=>x.includes('name')),mi=h.findIndex(x=>x.includes('message')||x.includes('wish'));if(ni<0)ni=1;if(mi<0)mi=2;
+  const list=rows.slice(1).map(r=>({n:(r[ni]||'').trim(),m:(r[mi]||'').trim()})).filter(w=>w.n&&w.m).reverse();
+  const mine=wishes.filter(w=>w.local&&!list.some(x=>x.n===w.n&&x.m===w.m));wishes=mine.concat(list);renderWall()}).catch(()=>{});
+loadWall();setInterval(loadWall,120000);
+
 el('gagain').addEventListener('click',()=>el('gbk').classList.remove('done'));
 ['touchstart','pointerdown','keydown','focusin'].forEach(ev=>el('gbk').addEventListener(ev,()=>{auto=false;clearTimeout(idleT)},{passive:true}));
 
