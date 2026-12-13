@@ -62,6 +62,7 @@ body{background:var(--cream);color:var(--olive);font:400 16px/1.6 Bask,Georgia,s
 .cta p b{display:block;font:400 13px Bask,serif;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:999px;background:var(--gold);color:#fff;text-decoration:none;font:400 14px Bask,serif;letter-spacing:.12em}
 .links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.links button{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--gold);border-radius:999px;color:var(--olive);font:400 13px Bask,serif;letter-spacing:.06em;background:#fffdf8;cursor:pointer}
 .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--gold);border-radius:999px;color:var(--olive);text-decoration:none;font:400 13px Bask,serif;letter-spacing:.06em;background:#fffdf8}
 .sample{font:400 12px Bask,serif;text-align:center;opacity:.6;margin:0}
 
@@ -112,11 +113,45 @@ body{background:var(--cream);color:var(--olive);font:400 16px/1.6 Bask,Georgia,s
     <div class="wlist" id="wlist"><div class="wtrack" id="wtrack"></div></div>
     <div class="cta"><img src="qr.png" alt="QR code to the invitation"><p><b>Join in</b>Scan to share your photos &amp; wishes</p></div>
     <a class="btn" id="up" href="#" target="_blank" rel="noopener">SHARE YOUR PHOTOS 📸</a>
-    <div class="links"><a href="https://share.google/JS9Yd5fFNdK4gLlC6" target="_blank" rel="noopener">📍 Directions</a><a href="index.html?invite">✉️ View the invitation</a></div>
+    <div class="links"><a href="https://share.google/JS9Yd5fFNdK4gLlC6" target="_blank" rel="noopener">📍 Directions</a><button type="button" id="wishBtn">✍️ Write a wish</button></div>
     <p class="sample" id="sample" hidden>Sample photos and wishes for preview</p>
   </aside>
 </main>
 
+<style>
+#wm{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;background:#2b1d1066;padding:0}
+#wm.on{display:flex}
+.wbox{width:min(100%,460px);background:var(--cream);border-radius:18px 18px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px #0003;animation:up .35s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media (min-width:600px){#wm{align-items:center}.wbox{border-radius:18px}}
+.wbox h2{font:400 30px/1.1 Viaoda,serif;color:var(--gold);text-align:center;margin:0 0 14px}
+.wbox label{display:block;font:400 12px Bask,serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+.wbox input,.wbox textarea{width:100%;font:400 16px Bask,serif;color:#4a4a3a;background:#fff;border:1px solid #b97d3e66;border-radius:8px;padding:11px 12px;margin:0 0 14px;outline:none}
+.wbox textarea{min-height:110px;resize:vertical}
+.wbox input:focus,.wbox textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #b97d3e22}
+.wrow{display:flex;gap:10px}
+.wrow a,.wrow button{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;font:400 14px Bask,serif;letter-spacing:.1em;text-decoration:none;cursor:pointer}
+.wsend{background:var(--gold);color:#fff;border:0}
+.wcancel{background:none;border:1px solid var(--gold);color:var(--olive)}
+.wnote{font:italic 500 16px Cormorant,serif;text-align:center;margin:10px 0 0}
+.wnote.err{color:#a0452f}
+.wthanks{display:none;text-align:center;padding:10px 0}
+#wm.done .wthanks{display:block}#wm.done form{display:none}
+.wthanks b{display:block;font:400 36px AlexBrush,cursive;color:var(--gold);font-weight:400}
+.wthanks p{font:italic 500 18px Cormorant,serif;margin:6px 0 16px}
+</style>
+<div id="wm" role="dialog" aria-modal="true" aria-labelledby="wmh">
+  <div class="wbox">
+    <form onsubmit="return false">
+      <h2 id="wmh">Write a wish</h2>
+      <label for="wn">Your name</label><input id="wn" type="text" autocomplete="name" maxlength="80">
+      <label for="wt">Your wishes</label><textarea id="wt" maxlength="1000"></textarea>
+      <div class="wrow"><button class="wcancel" type="button" id="wc">Cancel</button><a class="wsend" id="ws" href="#" target="_blank" rel="noopener">SEND</a></div>
+      <p class="wnote" id="wno">Your wish will appear on the wall in a few minutes 🤍</p>
+    </form>
+    <div class="wthanks" role="status"><b>Thank you</b><p>Your wishes have been sent to Karim &amp; Sara.</p><div class="wrow"><button class="wcancel" type="button" id="wx">Close</button></div></div>
+  </div>
+</div>
 <script>
 {
 const el=id=>document.getElementById(id);
@@ -144,10 +179,12 @@ const showPhoto=i=>{
 const renderThumbs=()=>{el('thumbs').textContent='';photos.forEach((p,k)=>{const t=new Image();t.src=p.u;t.alt='';t.onclick=()=>{showPhoto(k);restart()};el('thumbs').append(t)})};
 let ptimer=0;const restart=()=>{clearInterval(ptimer);ptimer=setInterval(()=>showPhoto(pi+1),5000)};
 
+let looping=false;
 const renderWishes=()=>{const tr=el('wtrack');tr.textContent='';if(!wishes.length){const d=document.createElement('div');d.className='wish';d.innerHTML='<p>Be the first to leave a wish ♡</p>';tr.append(d);return}
   const add=()=>wishes.forEach(w=>{const d=document.createElement('div');d.className='wish';const p=document.createElement('p');p.textContent=w.m;if(isAr(w.m))p.dir='rtl';const b=document.createElement('b');b.textContent='— '+w.n;if(isAr(w.n)){b.style.fontFamily='Amiri,serif';b.style.textAlign='right'}d.append(p,b);tr.append(d)});
-  add();add();};
-let wy=0,wl=0;const wstep=t=>{const tr=el('wtrack');const half=tr.scrollHeight/2;if(wl&&half>el('wlist').clientHeight){wy+=(t-wl)/1000*24;if(wy>=half)wy-=half;tr.style.transform='translateY('+(-wy)+'px)'}wl=t;requestAnimationFrame(wstep)};
+  add();looping=false;wy=0;tr.style.transform='';
+  requestAnimationFrame(()=>{if(tr.scrollHeight>el('wlist').clientHeight){add();looping=true}})};
+let wy=0,wl=0;const wstep=t=>{const tr=el('wtrack');const half=tr.scrollHeight/2;if(wl&&looping){wy+=(t-wl)/1000*24;if(wy>=half)wy-=half;tr.style.transform='translateY('+(-wy)+'px)'}wl=t;requestAnimationFrame(wstep)};
 
 const WISH_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vQXP4VZfLG6wb3_z674jcF-sv1bVvSuEu1-gcsa75nNIZGr2QgFAyqWr3BnshYjgYKC80MrSTmmS7m5/pub?gid=678057118&single=true&output=csv';
 const PHOTO_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vRWkUNDSl7xbn6XjAeYx3KH2N56WH5f5LAoGQx-sWoPoGWrGAF2qBgfr52Ow8BVCb7oHBZH3_kQPylR/pub?gid=1076198250&single=true&output=csv';
@@ -169,6 +206,23 @@ const loadPhotos=()=>{if(!PHOTO_CSV)return Promise.resolve();return getCSV(PHOTO
 
 if(!DEMO){photos=OURS.slice()}
 renderThumbs();showPhoto(0);restart();renderWishes();requestAnimationFrame(wstep);
+
+const WFORM='https://docs.google.com/forms/d/e/1FAIpQLSe3q1hs64TH2FYH2LWjyRKAwcSbCerG64ViCtodYdyCWr1I9Q/formResponse';
+const wn=el('wn'),wt=el('wt'),ws=el('ws'),wno=el('wno');let wsending=false;
+const wupd=()=>{ws.href=WFORM+'?entry.295938987='+encodeURIComponent(wn.value.trim())+'&entry.1456057862='+encodeURIComponent(wt.value.trim())+'&submit=Submit'};
+wn.addEventListener('input',wupd);wt.addEventListener('input',wupd);wupd();
+const wopen=()=>{el('wm').classList.remove('done');el('wm').classList.add('on');setTimeout(()=>wn.focus(),100)};
+const wclose=()=>el('wm').classList.remove('on');
+el('wishBtn').addEventListener('click',wopen);el('wc').addEventListener('click',wclose);el('wx').addEventListener('click',wclose);
+el('wm').addEventListener('click',e=>{if(e.target.id==='wm')wclose()});
+addEventListener('keydown',e=>{if(e.key==='Escape')wclose()});
+ws.addEventListener('click',e=>{
+  if(wsending){e.preventDefault();return}
+  if(!wn.value.trim()||!wt.value.trim()){e.preventDefault();wno.textContent='Please write your name and your wishes first.';wno.classList.add('err');return}
+  wsending=true;setTimeout(()=>{wsending=false},4000);
+  wishes.unshift({n:wn.value.trim(),m:wt.value.trim()});renderWishes();
+  setTimeout(()=>{el('wm').classList.add('done');wn.value='';wt.value='';wupd();wno.textContent='Your wish will appear on the wall in a few minutes 🤍';wno.classList.remove('err')},300);
+});
 if(!DEMO){loadWishes();loadPhotos();setInterval(()=>{loadWishes();loadPhotos()},60000)}
 }
 </script>
