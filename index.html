@@ -2,6 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+(function(){var q=location.search;if(/[?&]invite/.test(q))return;
+var live=/[?&]live/.test(q)||Date.now()>=new Date('2027-01-06T00:00:00+02:00').getTime();
+if(live)location.replace('live.html'+(q?q:''));})();
+</script>
+
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://karimbayoumi.github.io/karim-sara-wedding/">
 <meta property="og:title" content="Karim &amp; Sara Wedding">
